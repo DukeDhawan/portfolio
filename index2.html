@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Research | Duke Dhawan</title>
+
+    <!-- Global Theme Script (Bootstrapper + Switcher Logic) -->
+    <script id="global-theme-script">
+        (function() {
+            function applyTheme(theme) {
+                if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            }
+
+            let currentTheme = localStorage.getItem('theme') || 'system';
+            applyTheme(currentTheme);
+
+            function syncSwitcherUI(theme) {
+                const buttons = document.querySelectorAll('.theme-btn');
+                const pill = document.getElementById('theme-pill');
+                if (!buttons.length || !pill) return;
+
+                const order = ['light', 'dark', 'system'];
+                const index = order.indexOf(theme);
+                
+                pill.style.transform = `translateX(${index * 100}%)`;
+
+                buttons.forEach(btn => {
+                    if (btn.dataset.theme === theme) {
+                        btn.classList.add('text-primary');
+                        btn.classList.remove('text-outline');
+                    } else {
+                        btn.classList.remove('text-primary');
+                        btn.classList.add('text-outline');
+                    }
+                });
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                syncSwitcherUI(currentTheme);
+                document.querySelectorAll('.theme-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const selectedTheme = btn.dataset.theme;
+                        localStorage.setItem('theme', selectedTheme);
+                        applyTheme(selectedTheme);
+                        syncSwitcherUI(selectedTheme);
+                    });
+                });
+            });
+
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                if ((localStorage.getItem('theme') || 'system') === 'system') {
+                    applyTheme('system');
+                }
+            });
+
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'theme') {
+                    const newTheme = e.newValue || 'system';
+                    applyTheme(newTheme);
+                    syncSwitcherUI(newTheme);
+                }
+            });
+        })();
+    </script>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        surface: "var(--color-surface)",
+                        "surface-lowest": "var(--color-surface-lowest)",
+                        "surface-low": "var(--color-surface-low)",
+                        "surface-high": "var(--color-surface-high)",
+                        "surface-highest": "var(--color-surface-highest)",
+                        "on-surface": "var(--color-on-surface)",
+                        "on-surface-variant": "var(--color-on-surface-variant)",
+                        outline: "var(--color-outline)",
+                        primary: "var(--color-primary)",
+                        "primary-container": "var(--color-primary-container)",
+                        "on-primary-container": "var(--color-on-primary-container)",
+                        tertiary: "var(--color-tertiary)",
+                        secondary: "var(--color-secondary)",
+                        "border-default": "var(--color-border)",
+                        "border-hover": "var(--color-border-hover)",
+                        "surface-container": "var(--color-surface-container)",
+                        "surface-container-low": "var(--color-surface-container-low)",
+                        "surface-container-high": "var(--color-surface-container-high)",
+                        "surface-container-lowest": "var(--color-surface-container-lowest)"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --color-surface: #f8fafc;
+            --color-surface-lowest: #ffffff;
+            --color-surface-low: #f1f5f9;
+            --color-surface-high: #e2e8f0;
+            --color-surface-highest: #cbd5e1;
+            --color-surface-container: #e2e8f0;
+            --color-surface-container-low: #f1f5f9;
+            --color-surface-container-high: #cbd5e1;
+            --color-surface-container-lowest: #ffffff;
+            --color-on-surface: #1e293b;
+            --color-on-surface-variant: #475569;
+            --color-outline: #64748b;
+            --color-primary: #3b82f6;
+            --color-primary-container: #dbeafe;
+            --color-on-primary-container: #1e3a8a;
+            --color-tertiary: #f97316;
+            --color-secondary: #8b5cf6;
+            --color-border: rgba(0, 0, 0, 0.1);
+            --color-border-hover: rgba(0, 0, 0, 0.3);
+        }
+        .dark {
+            --color-surface: #0b1326;
+            --color-surface-lowest: #060e20;
+            --color-surface-low: #131b2e;
+            --color-surface-high: #222a3d;
+            --color-surface-highest: #2d3449;
+            --color-surface-container: #171f33;
+            --color-surface-container-low: #131b2e;
+            --color-surface-container-high: #222a3d;
+            --color-surface-container-lowest: #060e20;
+            --color-on-surface: #dae2fd;
+            --color-on-surface-variant: #c2c6d6;
+            --color-outline: #8c909f;
+            --color-primary: #adc6ff;
+            --color-primary-container: #4d8eff;
+            --color-on-primary-container: #00285d;
+            --color-tertiary: #ffb786;
+            --color-secondary: #b1c6f9;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-border-hover: rgba(255, 255, 255, 0.2);
+        }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; min-height: 100vh; }
+        .academic-grid {
+            background-image: radial-gradient(circle at 2px 2px, var(--color-border) 1px, transparent 0);
+            background-size: 30px 30px;
+        }
+        *, *::before, *::after { transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; }
+    </style>
+</head>
+
+<body id="top" class="bg-surface text-on-surface min-h-screen">
+    <!-- TopAppBar -->
+    <header class="sticky top-0 w-full z-50 bg-surface/90 backdrop-blur border-b border-border-default shadow-[0_10px_30px_-10px_rgba(0,0,0,0.05)]">
+        <div class="flex items-center justify-between w-full px-4 sm:px-8 h-16 relative">
+            
+            <!-- Extreme Left (Navigation Hub) -->
+            <div class="flex items-center gap-3 cursor-pointer group z-10" onclick="toggleSidebar()" title="Open Menu">
+                <span class="material-symbols-outlined text-primary text-[28px] group-hover:scale-110 transition-transform" data-icon="menu">menu</span>
+                <span class="text-xl font-bold tracking-tighter text-primary hover:opacity-80 transition-opacity whitespace-nowrap">Duke Dhawan</span>
+            </div>
+            
+            <!-- Absolute Center (Resume Cluster) -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 hidden sm:flex items-center gap-2 md:gap-3 w-max pointer-events-auto">
+                <button onclick="openResumeModal()" class="px-3 md:px-4 py-2 rounded-lg text-xs lg:text-sm whitespace-nowrap font-bold text-primary border border-primary hover:bg-primary/10 active:scale-95 transition-all flex items-center justify-center gap-1 md:gap-2">
+                    <span class="md:hidden material-symbols-outlined text-[18px]">visibility</span>
+                    <span class="hidden md:block uppercase tracking-wider">Preview Resume</span>
+                </button>
+                <a href="./DUKE DHAWAN.pdf" download="Duke_Dhawan_Resume" class="bg-primary-container text-on-primary-container px-3 md:px-4 py-2 rounded-lg text-xs lg:text-sm whitespace-nowrap font-bold hover:brightness-110 active:scale-95 border border-primary-container shadow-md transition-all flex items-center justify-center gap-1 md:gap-2">
+                    <span class="md:hidden material-symbols-outlined text-[18px]">download</span>
+                    <span class="hidden md:block uppercase tracking-wider">Download Resume</span>
+                </a>
+            </div>
+
+            <!-- Extreme Right (Control Center) -->
+            <div class="flex items-center justify-end z-10">
+                <div id="theme-switcher-group" class="relative flex items-center bg-surface-container border border-border-default rounded-full p-1 shadow-sm">
+                    <!-- Sliding Pill background -->
+                    <div id="theme-pill" class="absolute left-1 top-1 bottom-1 w-8 rounded-full bg-surface-lowest dark:bg-surface-high shadow-sm border border-border-default/50 transition-transform duration-300 ease-out z-0"></div>
+                    
+                    <button data-theme="light" class="theme-btn relative z-10 w-8 h-8 flex items-center justify-center rounded-full text-outline transition-colors group">
+                        <span class="material-symbols-outlined text-[18px]">light_mode</span>
+                        <span class="absolute top-[120%] right-0 bg-surface-high text-on-surface px-2 py-1 text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-border-default shadow-lg uppercase tracking-wider font-bold">Light</span>
+                    </button>
+                    
+                    <button data-theme="dark" class="theme-btn relative z-10 w-8 h-8 flex items-center justify-center rounded-full text-outline transition-colors group">
+                        <span class="material-symbols-outlined text-[18px]">dark_mode</span>
+                        <span class="absolute top-[120%] right-0 bg-surface-high text-on-surface px-2 py-1 text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-border-default shadow-lg uppercase tracking-wider font-bold">Dark</span>
+                    </button>
+                    
+                    <button data-theme="system" class="theme-btn relative z-10 w-8 h-8 flex items-center justify-center rounded-full text-outline transition-colors group">
+                        <span class="material-symbols-outlined text-[18px]">desktop_windows</span>
+                        <span class="absolute top-[120%] right-0 bg-surface-high text-on-surface px-2 py-1 text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-border-default shadow-lg uppercase tracking-wider font-bold">System</span>
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </header>
+
+    <div class="w-full min-h-[100vh] flex flex-col">
+
+        <!-- Main Content Canvas -->
+        <main class="w-full max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 py-10 lg:py-16 space-y-16 academic-grid">
+            <section class="mb-20">
+                <header class="max-w-4xl mb-16">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="h-px w-12 bg-primary"></span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase font-normal text-primary">Advanced</span>
+                    </div>
+                    <h1 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-6">Research <br /><span class="text-primary">Initiatives</span></h1>
+                    <p class="text-outline text-lg max-w-2xl font-light leading-relaxed">
+                        A compilation of ongoing theoretical and experimental studies bridging the gap between computational AI and physical engineering.
+                    </p>
+                </header>
+
+                <!-- Research Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+                    <!-- Background ambient glow for inventor vibe -->
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-primary/5 via-transparent to-tertiary/5 blur-2xl rounded-[3rem] pointer-events-none -z-10"></div>
+                    
+                    <!-- Pillar 01 -->
+                    <div class="bg-surface-lowest/70 backdrop-blur-lg p-8 rounded-2xl border border-white/5 hover:border-primary/50 shadow-lg relative overflow-hidden group transition-all duration-300">
+                        <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-primary" data-icon="memory">memory</span>
+                        </div>
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-primary mb-4 block">Pillar 01 / Next-Gen Mobility</span>
+                        <h3 class="text-2xl font-extrabold text-on-surface mb-2 tracking-tight">Skyrox Core</h3>
+                        <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-6 inline-flex border border-border-default bg-surface px-3 py-1 rounded">
+                            Autonomous Control Logic &amp; Stability
+                        </p>
+                        <p class="text-sm text-outline leading-relaxed max-w-[90%]">
+                            Development of decentralized neural frameworks for future personal mobility. This research underpins a recently published patent in system redundancy and failsafe protocols.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 02 -->
+                    <div class="bg-surface-lowest/70 backdrop-blur-lg p-8 rounded-2xl border border-white/5 hover:border-tertiary/50 shadow-lg relative overflow-hidden group transition-all duration-300">
+                        <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-tertiary" data-icon="wb_sunny">wb_sunny</span>
+                        </div>
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-tertiary mb-4 block">Pillar 02 / Photonic Infrastructure</span>
+                        <h3 class="text-2xl font-extrabold text-on-surface mb-2 tracking-tight">Direct Sunlight Propagation</h3>
+                        <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-6 inline-flex border border-border-default bg-surface px-3 py-1 rounded">
+                            Direct Sunlight Propagation Systems
+                        </p>
+                        <p class="text-sm text-outline leading-relaxed max-w-[90%]">
+                            Investigating the use of high-efficiency optical transmission to deliver natural sunlight to light-deprived environments. Focus on material science and path-loss minimization.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 03 -->
+                    <div class="bg-surface-lowest/70 backdrop-blur-lg p-8 rounded-2xl border border-white/5 hover:border-secondary/50 shadow-lg relative overflow-hidden group transition-all duration-300">
+                        <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-secondary" data-icon="bug_report">bug_report</span>
+                        </div>
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-secondary mb-4 block">Pillar 03 / Nano-Scale Engineering</span>
+                        <h3 class="text-2xl font-extrabold text-on-surface mb-2 tracking-tight">Autonomous Nanobots</h3>
+                        <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-6 inline-flex border border-border-default bg-surface px-3 py-1 rounded">
+                            Autonomous Nanobots for Targeted Systems
+                        </p>
+                        <p class="text-sm text-outline leading-relaxed max-w-[90%]">
+                            Exploring theoretical models for localized robotic coordination at the microscopic level, focusing on autonomous navigation and system-level swarming logic.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 04 -->
+                    <div class="bg-surface-lowest/70 backdrop-blur-lg p-8 rounded-2xl border border-white/5 hover:border-primary/50 shadow-lg relative overflow-hidden group transition-all duration-300 bg-gradient-to-tr from-transparent to-primary/5">
+                        <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-primary" data-icon="blur_on">blur_on</span>
+                        </div>
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-primary mb-4 block">Pillar 04 / Temporal Mechanics &amp; AI</span>
+                        <h3 class="text-2xl font-extrabold text-on-surface mb-2 tracking-tight">AI-Assisted Gravitational Eng.</h3>
+                        <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-6 inline-flex border border-border-default bg-surface px-3 py-1 rounded">
+                            AI-Assisted Gravitational Engineering
+                        </p>
+                        <p class="text-sm text-outline leading-relaxed max-w-[90%]">
+                            Bibliometric study of 75+ papers under faculty mentorship (Assistant Professor Pooja Ma'am) to analyze computational models for non-linear temporal navigation.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-surface-low border-t border-border-hover transition-colors pt-20 pb-12 px-8 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center z-10 relative">
+            <div class="mb-8 md:mb-0">
+                <p class="font-['Inter'] text-[10px] tracking-widest uppercase text-outline">© 2026 Duke Dhawan. Engineered for Precision.</p>
+            </div>
+            <div class="flex gap-8 items-center">
+                <a href="https://www.linkedin.com/in/dukedhawan/" target="_blank" rel="noopener noreferrer" class="block p-2 -m-2 font-['Inter'] text-[10px] tracking-widest uppercase text-outline hover:text-primary hover:scale-105 hover:brightness-125 transition-all duration-300">LinkedIn</a>
+                <a href="https://github.com/DukeDhawan" target="_blank" rel="noopener noreferrer" class="block p-2 -m-2 font-['Inter'] text-[10px] tracking-widest uppercase text-outline hover:text-primary hover:scale-105 hover:brightness-125 transition-all duration-300">GitHub</a>
+                <a href="mailto:dukedhawan7@gmail.com" class="block p-2 -m-2 font-['Inter'] text-[10px] tracking-widest uppercase text-outline hover:text-primary hover:scale-105 hover:brightness-125 transition-all duration-300">Email</a>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Resume Preview Modal -->
+    <div id="resumeModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/60 backdrop-blur-md opacity-0 transition-opacity duration-300">
+        <div class="relative w-[95%] md:w-[80%] h-[90%] bg-surface rounded-2xl shadow-2xl overflow-hidden border border-border-default flex flex-col transform scale-95 transition-transform duration-300" id="resumeModalContent">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center p-4 border-b border-border-default bg-surface-lowest">
+                <h3 class="text-lg font-bold text-on-surface flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">description</span> Resume Preview
+                </h3>
+                <button onclick="closeResumeModal()" class="p-2 rounded-full hover:bg-surface-high text-outline hover:text-primary transition-colors flex items-center justify-center group">
+                    <span class="material-symbols-outlined group-hover:rotate-90 transition-transform">close</span>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div class="flex-1 w-full bg-surface-container-low">
+                <iframe src="./DUKE DHAWAN.pdf" class="w-full h-full border-none"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Modal Logic Script -->
+    <script>
+        function openResumeModal() {
+            const modal = document.getElementById('resumeModal');
+            const content = document.getElementById('resumeModalContent');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeResumeModal() {
+            const modal = document.getElementById('resumeModal');
+            const content = document.getElementById('resumeModalContent');
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+    </script>
+
+
+        <!-- Sidebar Drawer Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-[15px] opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleSidebar()"></div>
+    
+    <!-- Sidebar Drawer -->
+    <aside id="sideDrawer" class="fixed inset-y-0 left-0 z-[101] w-64 md:w-80 bg-surface shadow-2xl border-r border-border-default transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="flex items-center justify-between p-6 border-b border-border-default">
+            <div class="flex items-center gap-3">
+                <span class="text-xl font-bold tracking-tighter text-primary">Duke Dhawan</span>
+            </div>
+            <button onclick="toggleSidebar()" class="p-2 rounded-full hover:bg-surface-container-high text-outline hover:text-primary transition-colors flex items-center justify-center group" title="Close Sidebar">
+                <span class="material-symbols-outlined group-hover:rotate-90 transition-transform" data-icon="close">close</span>
+            </button>
+        </div>
+        <nav class="flex flex-col p-4 gap-2 flex-1 overflow-y-auto">
+            <a href="index.html" class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors font-medium hover:text-primary group">
+                <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="home">home</span> HOME
+            </a>
+            <a href="index.html#about" class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors font-medium hover:text-primary group">
+                <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="person">person</span> ABOUT
+            </a>
+            <a href="index1.html" class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors font-medium hover:text-primary group">
+                <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="account_tree">account_tree</span> PROJECTS
+            </a>
+            <a href="index2.html" class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors font-medium hover:text-primary group">
+                <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="biotech">biotech</span> RESEARCH
+            </a>
+            <a href="index4.html" class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors font-medium hover:text-primary group">
+                <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="layers">layers</span> STACK
+            </a>
+            <a href="index3.html" class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors font-medium hover:text-primary group">
+                <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="work_history">work_history</span> EXPERIENCE
+            </a>
+            <a href="index.html#contact" class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-high text-on-surface transition-colors font-medium hover:text-primary group">
+                <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="mail">mail</span> CONTACT
+            </a>
+        </nav>
+        <div class="p-6 border-t border-border-default">
+            <p class="text-xs text-outline font-['Inter'] tracking-widest uppercase">System Online</p>
+        </div>
+    </aside>
+
+    <!-- Sidebar Drawer Script -->
+    <script>
+        function toggleSidebar() {
+            const overlay = document.getElementById('sidebarOverlay');
+            const drawer = document.getElementById('sideDrawer');
+            
+            const isOpen = !drawer.classList.contains('-translate-x-full');
+            
+            if (isOpen) {
+                // close
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                drawer.classList.add('-translate-x-full');
+                drawer.classList.remove('drawer-open');
+                document.body.style.overflow = '';
+            } else {
+                // open
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                drawer.classList.remove('-translate-x-full');
+                drawer.classList.add('drawer-open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Close sidebar when clicking links inside it
+        document.querySelectorAll('#sideDrawer nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                const overlay = document.getElementById('sidebarOverlay');
+                const drawer = document.getElementById('sideDrawer');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                drawer.classList.add('-translate-x-full');
+                drawer.classList.remove('drawer-open');
+                document.body.style.overflow = '';
+            });
+        });
+    </script>
+</body>
+</html>
